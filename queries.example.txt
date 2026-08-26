@@ -1,0 +1,9 @@
+# BioGap-Miner Batch Queries Example
+# Format: One research question / query per line
+# Lines starting with # are ignored
+
+GLP-1 receptor agonists traumatic brain injury
+CRISPR prime editing cystic fibrosis
+Immune checkpoint inhibitors resistance mechanisms melanoma
+CAR-T cell therapy solid tumors microenvironment
+Spatial transcriptomics tumor heterogeneity glioblastoma

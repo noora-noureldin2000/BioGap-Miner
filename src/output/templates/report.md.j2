@@ -1,0 +1,33 @@
+# BioGap-Miner Analysis Report: {{ result.query }}
+
+Generated on: {{ result.run_timestamp }}
+
+## Research Gaps
+{% if result.research_gaps %}
+{% for gap in result.research_gaps %}
+### G{{ loop.index }}: {{ gap.type }}
+- **Description**: {{ gap.description }}
+- **Evidence**: {{ gap.evidence_summary }}
+- **Novelty**: {{ gap.novelty_score }}/10
+- **Feasibility**: {{ gap.feasibility_score }}/10
+{% endfor %}
+{% else %}
+No research gaps identified.
+{% endif %}
+
+## PICO/PECO Hypotheses
+{% if result.hypotheses %}
+{% for hyp in result.hypotheses %}
+### Hypothesis {{ loop.index }}
+| Field | Value |
+|---|---|
+| **Population** | {{ hyp.population }} |
+| **Intervention/Exposure** | {{ hyp.intervention }} |
+| **Comparison** | {{ hyp.comparison }} |
+| **Outcome** | {{ hyp.outcome }} |
+
+**Grounded Citations**: {{ hyp.grounded_citations | join(', ') }}
+{% endfor %}
+{% else %}
+No hypotheses generated.
+{% endif %}
